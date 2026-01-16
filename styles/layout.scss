@@ -1,0 +1,122 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ============================================================================
+// GLOBAL LAYOUT UTILITIES
+// ============================================================================
+
+.container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: $container-padding;
+    padding-right: $container-padding;
+
+    @include respond-to(lg) {
+        padding-left: $container-padding-lg;
+        padding-right: $container-padding-lg;
+    }
+}
+
+.main-layout {
+    min-height: 100vh;
+    background-color: $color-bg-secondary;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: $color-white;
+    border-bottom: 1px solid $color-border-primary;
+    position: sticky;
+    top: 0;
+    z-index: $z-index-sticky;
+
+    &__content {
+        height: 64px;
+        @include flex(row, space-between, center);
+    }
+
+    &__logo {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-primary-dark;
+        text-decoration: none;
+
+        span {
+            color: $color-text-primary;
+        }
+    }
+}
+
+.main-content {
+    flex: 1;
+    padding-top: $spacing-8;
+    padding-bottom: $spacing-16;
+}
+
+// Utility classes
+.mt-2 {
+    margin-top: $spacing-2;
+}
+
+.mt-4 {
+    margin-top: $spacing-4;
+}
+
+.mt-8 {
+    margin-top: $spacing-8;
+}
+
+.mb-2 {
+    margin-bottom: $spacing-2;
+}
+
+.mb-4 {
+    margin-bottom: $spacing-4;
+}
+
+.mb-8 {
+    margin-bottom: $spacing-8;
+}
+
+.mb-12 {
+    margin-bottom: $spacing-12;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    gap: $spacing-6;
+
+    &-cols-1 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    @include respond-to(sm) {
+        &-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @include respond-to(lg) {
+        &-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
+
+// Toast container positioning
+.toast-container {
+    position: fixed;
+    bottom: $spacing-6;
+    right: $spacing-6;
+    z-index: $z-index-toast;
+    @include flex(column, flex-end, flex-end);
+    gap: $spacing-2;
+    pointer-events: none;
+}

@@ -1,0 +1,94 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.card {
+    @include card;
+    @include flex(column);
+    height: 100%;
+    text-decoration: none;
+    border-left: 4px solid $color-primary;
+
+    &:hover {
+        transform: translateY(-2px);
+        transition: transform $transition-base, box-shadow $transition-base;
+    }
+}
+
+.content {
+    padding: $spacing-5;
+    flex: 1;
+}
+
+.header {
+    @include flex(row, space-between, flex-start);
+    margin-bottom: $spacing-2;
+}
+
+.title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    margin: 0;
+    line-height: $line-height-tight;
+}
+
+.date {
+    @include flex(row, flex-start, center);
+    gap: $spacing-2;
+    color: $color-primary-dark;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    margin-bottom: $spacing-3;
+    padding-bottom: $spacing-3;
+    border-bottom: 1px solid $color-gray-100;
+}
+
+.description {
+    color: $color-text-secondary;
+    font-size: $font-size-base;
+    line-height: $line-height-normal;
+    margin-bottom: $spacing-4;
+
+    // Truncate text after 3 lines
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.footer {
+    padding: $spacing-3 $spacing-5;
+    background-color: $color-gray-50;
+    border-top: 1px solid $color-border-primary;
+    @include flex(row, space-between, center);
+}
+
+.capacity {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-tertiary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    strong {
+        color: $color-text-primary;
+    }
+
+    &.full {
+        color: $color-error;
+    }
+}
+
+.status {
+    padding: $spacing-1 $spacing-2;
+    border-radius: $radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    background-color: $color-success-light;
+    color: $color-success;
+
+    &.full {
+        background-color: $color-error-light;
+        color: $color-error;
+    }
+}

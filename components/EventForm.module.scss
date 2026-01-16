@@ -1,0 +1,89 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.formCard {
+    @include card;
+    padding: $spacing-6;
+    background-color: $color-white;
+}
+
+.formHeader {
+    margin-bottom: $spacing-6;
+
+    h2 {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        margin-bottom: $spacing-2;
+    }
+
+    p {
+        @include text-secondary;
+    }
+}
+
+.formGrid {
+    display: grid;
+    gap: $spacing-4;
+}
+
+.formGroup {
+    @include flex(column);
+    gap: $spacing-2;
+
+    label {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $color-text-secondary;
+    }
+}
+
+.input {
+    @include input-base;
+}
+
+.textarea {
+    @include input-base;
+    min-height: 100px;
+    resize: vertical;
+}
+
+.errorMessage {
+    color: $color-error;
+    font-size: $font-size-xs;
+    margin-top: $spacing-1;
+}
+
+.submitButton {
+    @include button-base;
+    margin-top: $spacing-4;
+    background-color: $color-primary;
+    color: $color-white;
+    padding: $spacing-3 $spacing-6;
+    font-size: $font-size-base;
+    width: 100%;
+
+    &:hover:not(:disabled) {
+        background-color: $color-primary-dark;
+    }
+
+    &:disabled {
+        background-color: $color-gray-400;
+    }
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: $color-white;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: $spacing-2;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

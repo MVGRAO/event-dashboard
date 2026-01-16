@@ -1,0 +1,41 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as m;
+
+// Reset and Base Styles
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: $font-family-base;
+    color: $color-text-primary;
+    background-color: $color-bg-secondary;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+// Global Loading Skeleton Class
+.skeleton {
+    @include m.skeleton-shimmer;
+    border-radius: $radius-md;
+
+    &--text {
+        height: 1em;
+        width: 100%;
+        margin-bottom: $spacing-2;
+    }
+
+    &--card {
+        height: 200px;
+        width: 100%;
+    }
+}
