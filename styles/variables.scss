@@ -7,11 +7,26 @@
 // COLOR PALETTE
 // ============================================================================
 
+// Brand theme
+$brand-primary: #e58a35;
+$brand-primary-hover: #dac62f;
+$brand-bg-page: #f8fafc;
+$brand-bg-card: #ffffff;
+$brand-bg-muted: #f1f5f9;
+$brand-text-primary: #0f172a;
+$brand-text-secondary: #475569;
+$brand-text-muted: #94a3b8;
+$brand-border-light: #e5e7eb;
+$brand-success: #16a34a;
+$brand-error: #dc2626;
+$brand-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$brand-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+
 // Primary colors
-$color-primary: #3b82f6;
-$color-primary-dark: #2563eb;
-$color-primary-light: #60a5fa;
-$color-primary-lighter: #dbeafe;
+$color-primary: $brand-primary;
+$color-primary-dark: $brand-primary-hover;
+$color-primary-light: #a5b4fc;
+$color-primary-lighter: #e0e7ff;
 
 // Secondary colors
 $color-secondary: #8b5cf6;
@@ -19,14 +34,14 @@ $color-secondary-dark: #7c3aed;
 $color-secondary-light: #a78bfa;
 
 // Semantic colors
-$color-success: #10b981;
-$color-success-light: #d1fae5;
+$color-success: $brand-success;
+$color-success-light: #dcfce7;
 $color-warning: #f59e0b;
 $color-warning-light: #fef3c7;
-$color-error: #ef4444;
+$color-error: $brand-error;
 $color-error-light: #fee2e2;
-$color-info: #3b82f6;
-$color-info-light: #dbeafe;
+$color-info: $color-primary;
+$color-info-light: $color-primary-lighter;
 
 // Neutral colors
 $color-white: #ffffff;
@@ -43,18 +58,18 @@ $color-gray-800: #1f2937;
 $color-gray-900: #111827;
 
 // Background colors
-$color-bg-primary: $color-white;
-$color-bg-secondary: $color-gray-50;
-$color-bg-tertiary: $color-gray-100;
+$color-bg-primary: $brand-bg-page;
+$color-bg-secondary: $brand-bg-card;
+$color-bg-tertiary: $brand-bg-muted;
 
 // Text colors
-$color-text-primary: $color-gray-900;
-$color-text-secondary: $color-gray-600;
-$color-text-tertiary: $color-gray-500;
+$color-text-primary: $brand-text-primary;
+$color-text-secondary: $brand-text-secondary;
+$color-text-tertiary: $brand-text-muted;
 $color-text-inverse: $color-white;
 
 // Border colors
-$color-border-primary: $color-gray-200;
+$color-border-primary: $brand-border-light;
 $color-border-secondary: $color-gray-300;
 $color-border-focus: $color-primary;
 
@@ -127,9 +142,9 @@ $radius-full: 9999px;
 // SHADOWS
 // ============================================================================
 
-$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-sm: $brand-shadow-sm;
 $shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-md: $brand-shadow-md;
 $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 $shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 $shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);

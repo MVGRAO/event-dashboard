@@ -4,6 +4,7 @@ import './globals.scss';
 import '../styles/layout.scss';
 import { QueryClientProvider } from '@/lib/react-query';
 import Link from 'next/link';
+import { ToastProvider } from '@/components/ToastProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -21,23 +22,22 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <QueryClientProvider>
-          <div className="main-layout">
-            <header className="header">
-              <div className="container header__content">
-                <Link href="/" className="header__logo">
-                  Event<span>Manager</span>
-                </Link>
-                {/* Add simple nav if needed */}
-              </div>
-            </header>
+          <ToastProvider>
+            <div className="main-layout">
+              <header className="header">
+                <div className="container header__content">
+                  <Link href="/" className="header__logo">
+                    Event<span>Manager</span>
+                  </Link>
+                  {/* Add simple nav if needed */}
+                </div>
+              </header>
 
-            <main className="main-content container">
-              {children}
-            </main>
-
-            {/* Global Toast Container is styled in layout.scss */}
-            {/* Actual toasts are rendered by individual components for simplicity in this demo */}
-          </div>
+              <main className="main-content container">
+                {children}
+              </main>
+            </div>
+          </ToastProvider>
         </QueryClientProvider>
       </body>
     </html>

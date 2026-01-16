@@ -7,6 +7,7 @@ import { useCreateAttendee } from '@/hooks/useAttendees';
 import { Event } from '@/types';
 import styles from './AttendeeForm.module.scss';
 import { useEffect } from 'react';
+import { useToast } from '@/components/ToastProvider';
 
 const attendeeSchema = z.object({
     name: z.string().min(2, 'Name is required'),
@@ -21,6 +22,7 @@ interface AttendeeFormProps {
 
 export default function AttendeeForm({ event }: AttendeeFormProps) {
     const { mutate: addAttendee, isPending } = useCreateAttendee(event.id);
+    const { showToast } = useToast();
 
     const attendeeCount = event.attendeeCount || 0;
     const isFull = attendeeCount >= event.capacity;
@@ -48,7 +50,15 @@ export default function AttendeeForm({ event }: AttendeeFormProps) {
     }, [isSubmitSuccessful, reset]);
 
     const onSubmit = (data: AttendeeFormData) => {
-        addAttendee(data);
+        addAttendee(data, {
+            onSuccess: () => {
+                showToast({
+                    title: 'Attendee added',
+                    description: `${data.name} is on the list.`,
+                    variant: 'success',
+                });
+            },
+        });
     };
 
     return (

@@ -119,4 +119,8 @@
     @include flex(column, flex-end, flex-end);
     gap: $spacing-2;
     pointer-events: none;
+
+    > * {
+        pointer-events: all;
+    }
 }

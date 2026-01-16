@@ -1,20 +1,32 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { fetchAttendees, createAttendee } from '@/lib/api';
 import { CreateAttendeeInput, Attendee, ApiListResponse, Event, ApiResponse } from '@/types';
+import { useToast } from '@/components/ToastProvider';
+import { getErrorMessage } from '@/lib/errors';
 
 /**
  * Hooks for managing Attendees with Optimistic Updates
  */
 
 export const useAttendees = (eventId: string) => {
+    const { showToast } = useToast();
+
     return useQuery({
         queryKey: ['attendees', eventId],
         queryFn: () => fetchAttendees(eventId),
         enabled: !!eventId,
+        onError: (error) => {
+            showToast({
+                title: 'Unable to load attendees',
+                description: getErrorMessage(error),
+                variant: 'error',
+            });
+        },
     });
 };
 
 export const useCreateAttendee = (eventId: string) => {
+    const { showToast } = useToast();
     const queryClient = useQueryClient();
 
     return useMutation({
@@ -73,6 +85,12 @@ export const useCreateAttendee = (eventId: string) => {
             if (context?.previousEvent) {
                 queryClient.setQueryData(['events', eventId], context.previousEvent);
             }
+
+            showToast({
+                title: 'Attendee could not be added',
+                description: getErrorMessage(err),
+                variant: 'error',
+            });
         },
 
         // Always refetch after error or success:

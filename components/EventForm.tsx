@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCreateEvent } from '@/hooks/useEvents';
 import styles from './EventForm.module.scss';
-import { useState } from 'react';
+import { useToast } from '@/components/ToastProvider';
 
 // Validation Schema
 const eventSchema = z.object({
@@ -21,7 +21,7 @@ type EventFormData = z.infer<typeof eventSchema>;
 
 export default function EventForm() {
     const { mutate: createEvent, isPending } = useCreateEvent();
-    const [showSuccess, setShowSuccess] = useState(false);
+    const { showToast } = useToast();
 
     const {
         register,
@@ -39,8 +39,11 @@ export default function EventForm() {
         createEvent(data, {
             onSuccess: () => {
                 reset();
-                setShowSuccess(true);
-                setTimeout(() => setShowSuccess(false), 3000);
+                showToast({
+                    title: 'Event created',
+                    description: 'Your event was added successfully.',
+                    variant: 'success',
+                });
             },
         });
     };
@@ -115,19 +118,6 @@ export default function EventForm() {
                     {isPending ? 'Creating Event...' : 'Create Event'}
                 </button>
 
-                {showSuccess && (
-                    <div style={{
-                        marginTop: '1rem',
-                        padding: '0.75rem',
-                        backgroundColor: '#d1fae5',
-                        color: '#065f46',
-                        borderRadius: '0.375rem',
-                        fontSize: '0.875rem',
-                        textAlign: 'center'
-                    }}>
-                        Event created successfully!
-                    </div>
-                )}
             </form>
         </div>
     );

@@ -1,0 +1,101 @@
+@use '../styles/variables' as *;
+
+.toast {
+    width: min(320px, 90vw);
+    background-color: rgba($color-gray-900, 0.92);
+    color: $color-white;
+    border-radius: $radius-lg;
+    padding: $spacing-4 $spacing-5;
+    box-shadow: $shadow-md;
+    border-left: 4px solid $color-primary;
+    backdrop-filter: blur(8px);
+    animation: toast-in 200ms $transition-base forwards;
+    pointer-events: all;
+}
+
+.title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    margin: 0 0 $spacing-1 0;
+}
+
+.message {
+    font-size: $font-size-xs;
+    line-height: $line-height-tight;
+    color: rgba($color-white, 0.8);
+    margin: 0;
+}
+
+.actions {
+    margin-left: $spacing-4;
+    display: flex;
+    align-items: flex-start;
+}
+
+.dismissButton {
+    background: transparent;
+    border: none;
+    color: rgba($color-white, 0.7);
+    font-size: $font-size-sm;
+    cursor: pointer;
+    padding: 0;
+    transition: color $transition-fast;
+}
+
+.dismissButton:hover {
+    color: $color-white;
+}
+
+.content {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-3;
+}
+
+.icon {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-base;
+}
+
+.success {
+    border-left-color: $color-success;
+}
+
+.success .icon {
+    background-color: rgba($color-success, 0.15);
+    color: $color-success;
+}
+
+.error {
+    border-left-color: $color-error;
+}
+
+.error .icon {
+    background-color: rgba($color-error, 0.15);
+    color: $color-error;
+}
+
+.info {
+    border-left-color: $color-info;
+}
+
+.info .icon {
+    background-color: rgba($color-info, 0.15);
+    color: $color-info;
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateY(16px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
